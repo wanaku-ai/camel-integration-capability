@@ -13,6 +13,7 @@ env:
 
 jobs:
   build:
+    environment: release
     env:
       QUAY_USERNAME: ${{ secrets.QUAY_USERNAME }}
       QUAY_PASSWORD: ${{ secrets.QUAY_PASSWORD }}
@@ -90,6 +91,7 @@ jobs:
             out/jreleaser/output.properties
 
   createManifests:
+    environment: publish
     env:
       QUAY_USERNAME: ${{ secrets.QUAY_USERNAME }}
       QUAY_PASSWORD: ${{ secrets.QUAY_PASSWORD }}

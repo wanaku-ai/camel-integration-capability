@@ -24,6 +24,7 @@ env:
 
 jobs:
   build:
+    environment: publish
     env:
       QUAY_USERNAME: ${{ secrets.QUAY_USERNAME }}
       QUAY_PASSWORD: ${{ secrets.QUAY_PASSWORD }}
@@ -87,6 +88,7 @@ jobs:
       run: podman push ${{ env.CONTAINER_REGISTRY }}/${{ env.CONTAINER_GROUP }}/camel-integration-capability:${{ github.ref_name }}-${{ steps.arch.outputs.arch }}
 
   createManifests:
+    environment: publish
     env:
       QUAY_USERNAME: ${{ secrets.QUAY_USERNAME }}
       QUAY_PASSWORD: ${{ secrets.QUAY_PASSWORD }}
